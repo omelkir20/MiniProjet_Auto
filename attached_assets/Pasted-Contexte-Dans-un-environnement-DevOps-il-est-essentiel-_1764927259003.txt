@@ -1,0 +1,48 @@
+Contexte
+Dans un environnement DevOps, il est essentiel de surveiller en temps réel l’état des serveurs et des
+services critiques, et de pouvoir réagir automatiquement en cas d’incident. Ce projet vise à
+développer une solution complète de surveillance et d’auto-réparation, avec des tableaux de bord
+graphiques pour le suivi.
+
+Objectifs
+1. Surveiller automatiquement l’état de plusieurs services (ex : nginx, mysql, ssh) et des
+ressources système (CPU, RAM, disque).
+2. Détecter les anomalies (service arrêté, surcharge CPU, espace disque faible, etc.).
+3. Déclencher des actions correctives automatiquement (ex : redémarrage de service,
+nettoyage de fichiers temporaires).
+4. Enregistrer les incidents et les actions prises dans un fichier de log ou une base de
+données.
+5. Visualiser graphiquement l’historique des incidents, l’évolution des ressources système, et
+les interventions automatiques (ex : courbes, histogrammes, camemberts).
+
+Travail demandé
+1. Développement de la surveillance
+• Écrire un script Python qui vérifie régulièrement (toutes les X minutes) :
+o L’état de plusieurs services (via systemctl ou équivalent)
+o Les métriques système (CPU, RAM, disque, réseau)
+• Définir des seuils d’alerte pour chaque ressource/service.
+2. Détection et auto-réparation
+• Si un service est arrêté, le script doit tenter de le redémarrer automatiquement.
+• Si une ressource dépasse un seuil critique, le script doit lancer une action (ex :
+suppression de fichiers temporaires si disque plein).
+• Toutes les actions et incidents doivent être enregistrés.
+
+3. Visualisation graphique
+• Générer des graphiques (avec matplotlib, seaborn ou plotly) montrant :
+o L’évolution de l’utilisation CPU/RAM/disque dans le temps
+o Le nombre d’incidents par type/service
+o Les actions correctives prises
+• Proposer un tableau de bord simple (ex : page HTML générée automatiquement ou
+notebook Jupyter).
+4. Documentation
+• Rédiger un rapport expliquant l’architecture de la solution, les choix techniques, et
+illustrer avec des captures d’écran des visualisations.
+
+Travail par trinôme
+
+Livrables attendus
+• Lien GitHub / GitLab : Scripts Python fonctionnels (surveillance, auto-réparation,
+visualisation)
+• Fichier(s) de log ou base de données des incidents/actions
+• Graphiques générés (PNG, HTML, ou notebook)
+• Rapport de projet PDF
